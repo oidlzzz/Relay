@@ -1,0 +1,342 @@
+dialog {
+  padding: 0;
+  border: 0;
+  margin: auto;
+  color: var(--ink);
+  border-radius: 17px;
+  width: min(538px, calc(100% - 26px));
+  max-width: 100%;
+  max-height: 92dvh;
+  box-shadow:
+    0 22px 85px #18193830,
+    0 4px 18px #1b1d380c;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: rgba(24, 28, 51, 0.34);
+  backdrop-filter: blur(2px);
+}
+dialog.small {
+  width: min(415px, calc(100% - 26px));
+}
+dialog.drawer {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: none;
+  width: min(510px, 100%);
+  border-radius: 0;
+}
+dialog.drawer[open] {
+  display: flex;
+  flex-direction: column;
+}
+.modalHeader,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--line);
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  gap: 12px;
+}
+.modalHeader h2,
+.taskIdentity h2 {
+  font-size: 18px;
+}
+.modalHeader .icon {
+  margin-right: -5px;
+}
+.formBody,
+.detailBody,
+.preferences {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 21px 23px;
+}
+.formBody label {
+  font-size: 13px;
+  font-weight: 580;
+  display: block;
+}
+.formBody label > input:not([type='checkbox']),
+.formBody label > select,
+textarea {
+  width: 100%;
+  margin-top: 6px;
+}
+input:not([type='checkbox']),
+select,
+textarea {
+  background: white;
+  border: 1px solid #dfe1eb;
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-size: 13px;
+  line-height: 1.5;
+  min-height: 39px;
+  font-weight: 420;
+  min-width: 0;
+}
+select {
+  cursor: pointer;
+}
+textarea {
+  display: block;
+  resize: vertical;
+  min-height: 108px;
+  height: 16vh;
+}
+.formBody .switchLine {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  justify-content: flex-start;
+  gap: 9px;
+}
+.switchLine svg {
+  color: var(--muted);
+}
+.switchLine input {
+  appearance: none;
+  position: relative;
+  width: 35px;
+  height: 20px;
+  border-radius: 22px;
+  background: #cdd0db;
+  cursor: pointer;
+  transition: 0.15s;
+  margin: 0 0 0 auto;
+}
+.switchLine input:checked {
+  background: var(--accent);
+}
+.switchLine input:before {
+  content: '';
+  display: block;
+  height: 16px;
+  width: 16px;
+  background: white;
+  border-radius: 50%;
+  margin: 2px;
+  box-shadow: 0 1px 3px #27294c21;
+  transition: 0.15s;
+}
+.switchLine input:checked:before {
+  transform: translateX(15px);
+}
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.hint,
+.formBody .hint,
+.inputArea small {
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.formBody .hint {
+  margin-top: -6px;
+}
+.inputArea small {
+  font-size: 11px;
+  text-align: right;
+  margin-top: 4px;
+  display: block;
+}
+.inputArea .link {
+  font-size: 12px;
+}
+footer {
+  border-bottom: none;
+  border-top: 1px solid var(--line);
+  position: sticky;
+  bottom: 0;
+  justify-content: flex-end;
+  gap: 10px;
+}
+footer .left {
+  margin-right: auto;
+  font-size: 13px;
+}
+.detailBody {
+  flex: 1;
+  overflow: auto;
+  gap: 22px;
+  overflow-wrap: anywhere;
+}
+.taskIdentity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: -10px;
+}
+.detailBody dl,
+.preferences dl {
+  display: grid;
+  grid-template-columns: minmax(105px, 0.65fr) 1.5fr;
+  font-size: 13px;
+  gap: 10px 15px;
+}
+dt {
+  color: var(--muted);
+}
+dd {
+  font-weight: 510;
+}
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.7;
+  padding: 14px 15px;
+  border: 1px solid var(--line);
+  background: #f8f9fc;
+  border-radius: 10px;
+  margin: 8px 0 0;
+}
+.output {
+  background: #f6f5ff;
+  border-color: #e9e6fb;
+  user-select: text;
+}
+.log {
+  list-style: none;
+  margin: 13px 0 0;
+  padding: 0 0 0 6px;
+  font-size: 12px;
+}
+.log li {
+  display: flex;
+  position: relative;
+  align-items: baseline;
+  gap: 12px;
+  padding: 0 0 14px 18px;
+  color: #555d70;
+}
+.log li:not(:last-child) {
+  border-left: 1px solid #dedfec;
+}
+.log li:before {
+  position: absolute;
+  content: '';
+  left: -4px;
+  top: 5px;
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  background: #8578f5;
+}
+.log time {
+  color: #9298a9;
+  font-variant-numeric: tabular-nums;
+}
+.error {
+  background: #fff0f0;
+  border: 1px solid #ffdddd;
+  color: #b23030;
+  border-radius: 8px;
+  padding: 11px 13px;
+  font-size: 13px;
+}
+.finder > .searchInput {
+  margin: 15px 20px;
+}
+.finder > .inline {
+  margin: 15px 21px;
+}
+.resultRow .badge {
+  margin-left: auto;
+}
+.templates {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.template,
+.preferences > .panel {
+  padding: 23px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.template > .agentIcon {
+  height: 42px;
+  width: 42px;
+}
+.template p,
+.guide p,
+.preferences p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #666e80;
+  overflow-wrap: anywhere;
+}
+.template .preview {
+  margin-top: auto;
+}
+.template pre {
+  min-height: 125px;
+  max-height: 155px;
+  overflow: auto;
+  font-size: 12.5px;
+}
+.preferences {
+  padding: 0;
+  max-width: 830px;
+  overflow-wrap: anywhere;
+}
+.preferences dl {
+  padding: 8px 0;
+}
+.preferences > .panel > .secondary {
+  align-self: flex-start;
+}
+.guide p {
+  margin-top: -8px;
+}
+@media (max-width: 620px) {
+  .formBody,
+  .detailBody {
+    padding: 17px 15px;
+    gap: 12px;
+  }
+  .taskIdentity {
+    margin-bottom: 0;
+  }
+  .modalHeader,
+  footer {
+    padding: 13px 15px;
+  }
+  .split {
+    gap: 9px;
+  }
+  .split > label {
+    min-width: 0;
+  }
+  .template,
+  .preferences > .panel {
+    padding: 17px;
+  }
+  .drawer footer {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .drawer footer .left {
+    font-size: 12px;
+    gap: 3px;
+  }
+  .drawer footer button {
+    font-size: 12px;
+    padding: 0 8px;
+  }
+  .preferences dl {
+    grid-template-columns: 1fr 1.5fr;
+  }
+}
